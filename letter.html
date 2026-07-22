@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Heart's Script</title>
+    <!-- Premium Fonts -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .letter-body { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 4rem 1.5rem; 
+            min-height: 100vh; 
+        }
+        
+        .letter-container { 
+            position: relative; 
+            z-index: 10; 
+            width: 100%; 
+            max-width: 680px; 
+            background: rgba(22, 17, 19, 0.7); 
+            backdrop-filter: blur(25px); 
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.06); 
+            border-radius: 28px; 
+            padding: 4rem 3rem; 
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8); 
+        }
+        
+        .centered-letter-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, #FFFFFF 30%, #FFB6C1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typed-text-box { 
+            font-size: 1.05rem; 
+            line-height: 1.9; 
+            color: #E2E0E1; 
+            font-weight: 300; 
+            white-space: pre-wrap; 
+            min-height: 250px; 
+        }
+        
+        .typing-cursor { 
+            display: inline-block; 
+            width: 2px; 
+            height: 1.1rem; 
+            background-color: #E31B4F; 
+            margin-left: 3px; 
+            animation: blink 0.8s infinite steps(2); 
+        }
+        
+        @keyframes blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+        .epic-signature {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-align: center;
+            margin-top: 3.5rem;
+            background: linear-gradient(135deg, #00d2ff 0%, #0066ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(0, 102, 255, 0.6));
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+            display: block; 
+            width: 100%;
+        }
+
+        .epic-signature.reveal {
+            opacity: 1;
+            transform: scale(1);
+            animation: signaturePulse 2.5s infinite ease-in-out 1.5s;
+        }
+
+        @keyframes signaturePulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(0, 102, 255, 0.6)); }
+            50% { transform: scale(1.04); filter: drop-shadow(0 0 25px rgba(0, 132, 255, 0.9)); }
+        }
+        
+        .action-tray { 
+            display: flex; 
+            justify-content: center; 
+            margin-top: 3rem; 
+            opacity: 0; 
+            transform: translateY(15px); 
+            transition: all 1s ease; 
+        }
+        
+        .action-tray.reveal { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 600px) {
+            .letter-container { padding: 2.5rem 1.5rem; }
+            .epic-signature { font-size: 1.6rem; margin-top: 2.5rem; }
+        }
+    </style>
+</head>
+<body class="letter-body">
+    <div class="ambient-glow"></div>
+    <div class="particles-container" id="particles"></div>
+
+    <main class="letter-container">
+        <h1 class="centered-letter-title">To Shixxy</h1>
+        <div class="typed-text-box" id="letter-content"></div>
+        <span class="epic-signature" id="signature">PATO LOVES YOU SHEAREAL</span>
+
+        <div class="action-tray" id="button-tray">
+            <a href="menu.html" class="btn-universal">Return to Menu Hub ➔</a>
+        </div>
+    </main>
+
+    <!-- Master Letter Track (John Legend - All of Me) -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="all-of-me.mp3.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+    <script>
+        const messageText = `Happy birthday SHIXXY, the one who holds a special place in my heart in a way I can’t even fully explain.\n\nToday isn’t just about celebrating the day you were born, it’s about celebrating the quiet happiness I feel just knowing you exist. You’ve been more than just someone I care about—you’ve been a source of strength, and inspiration, even in moments you didn’t realize. I still find myself thinking about your smile, your voice, the way you carry yourself, and how effortlessly you make everything around you feel a little more alive.\n\nI won’t pretend that everything between us has always been perfect, but what I do know is that what I feel for you has always been real. On your special day, I just want you to feel loved, appreciated, and seen for the incredible person you are. You deserve happiness that is pure, moments that make your heart full, and a future that gives you everything you’ve ever dreamed of. No matter where life takes us, I’ll always be grateful for you—for the memories, the lessons, and the feelings that only you could ever give me.\n\nSo today, I hope you smile a little more, laugh a little louder, and feel just how special you truly are. Happy birthday… from someone who still cares about you deeply, more than words can ever fully express.`;
+        
+        let pointer = 0;
+        const target = document.getElementById("letter-content");
+        const sigBlock = document.getElementById("signature");
+        const tray = document.getElementById("button-tray");
+        const marker = document.createElement("span");
+        marker.classList.add("typing-cursor");
+
+        // FORCE ENGINE: Forces song playback immediately upon page draw
+        function forceAudioPlay() {
+            const letterMusic = document.getElementById('bg-music');
+            if (letterMusic) {
+                // Clear any stored tracking timestamps so John Legend starts from 0:00
+                localStorage.removeItem('romantic_music_timestamp');
+                
+                // Fire the audio stream
+                letterMusic.play().then(() => {
+                    console.log("Letter audio successfully forced.");
+                }).catch(() => {
+                    // Safety backup: If a mobile browser resists, it hooks an instant play wave to her next scroll/touch
+                    window.addEventListener('touchstart', () => { letterMusic.play(); }, { once: true });
+                    window.addEventListener('click', () => { letterMusic.play(); }, { once: true });
+                });
+            }
+        }
+
+        function playTypewriter() {
+            if (pointer < messageText.length) {
+                target.textContent = messageText.substring(0, pointer + 1);
+                target.appendChild(marker);
+                pointer++;
+                setTimeout(playTypewriter, 35); 
+            } else {
+                marker.remove();
+                if(sigBlock) sigBlock.classList.add("reveal");
+                setTimeout(() => { if(tray) tray.classList.add("reveal"); }, 1000);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => { 
+            forceAudioPlay();
+            setTimeout(playTypewriter, 1200); 
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Architecture of Us - Menu</title>
+    <!-- Premium Fonts -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific Cinematic Additions for the Menu Frame */
+        .menu-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            z-index: 10;
+        }
+
+        .menu-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            max-width: 1100px;
+            width: 100%;
+            z-index: 10;
+            flex-wrap: wrap;
+        }
+
+        /* Glassmorphic Heart Navigation Cards */
+        .heart-card {
+            background: rgba(25, 20, 22, 0.55);
+            backdrop-filter: blur(20px) saturate(120%);
+            -webkit-backdrop-filter: blur(20px) saturate(120%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            width: 280px;
+            padding: 3rem 2rem;
+            text-align: center;
+            text-decoration: none;
+            color: #FFFFFF;
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Subtle Inner Glow Layer */
+        .heart-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at top right, rgba(227, 27, 79, 0.15), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Netflix-style Premium Hover Scales */
+        .heart-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            border-color: rgba(227, 27, 79, 0.4);
+            box-shadow: 0 20px 40px rgba(227, 27, 79, 0.15), 0 30px 60px rgba(0, 0, 0, 0.7);
+        }
+
+        .heart-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            filter: drop-shadow(0 0 8px rgba(227, 27, 79, 0.3));
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .heart-card:hover .card-icon {
+            transform: scale(1.2) rotate(5deg);
+            filter: drop-shadow(0 0 15px rgba(227, 27, 79, 0.8));
+        }
+
+        .card-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+            color: #FFFFFF;
+            transition: color 0.3s ease;
+        }
+
+        .heart-card:hover .card-title {
+            color: #FF4D79;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: #A09E9F;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .menu-grid {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+            .heart-card {
+                width: 100%;
+                max-width: 320px;
+                padding: 2rem 1.5rem;
+            }
+            .menu-header {
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="menu-body">
+
+    <!-- Global Background Magic Canvas -->
+    <div class="ambient-glow"></div>
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Title Header Frame -->
+    <header class="menu-header">
+        <h1 class="cinematic-title" style="font-size: 2.2rem; letter-spacing: 4px;">Where Should We Go Next?</h1>
+        <p class="cinematic-subtitle">Every coordinate contains a piece of my heart.</p>
+    </header>
+
+    <!-- Animated Navigation Cards -->
+    <section class="menu-grid">
+        
+        <!-- Heart 1: The Poetry / Letter -->
+        <a href="letter.html" class="heart-card">
+            <div class="card-icon">💖</div>
+            <h2 class="card-title">My Heart's Script</h2>
+            <p class="card-desc">A deep, raw birthday confession spelled completely in pixels and raw emotion.</p>
+        </a>
+
+        <!-- Heart 2: The Photo Vault -->
+        <a href="gallery.html" class="heart-card">
+            <div class="card-icon">🌹</div>
+            <h2 class="card-title">Captured Realities</h2>
+            <p class="card-desc">A cinematic catalog of our sweetest static memories and beautiful timelines.</p>
+        </a>
+
+        <!-- Heart 3: The Cinema / Video Vault -->
+        <a href="videos.html" class="heart-card">
+            <div class="card-icon">🎬</div>
+            <h2 class="card-title">Our Cinema</h2>
+            <p class="card-desc">Moving moments, quiet laughter, and small video fragments of our eternal story.</p>
+        </a>
+
+    </section>
+
+    <!-- Shared Core Logic Module for Particles and Persistent Audio Handling -->
+    <script src="script.js"></script>
+    <script>
+        // Ensure background music keeps playing across menu navigations
+        document.addEventListener("DOMContentLoaded", () => {
+            if (localStorage.getItem('romantic_music_playing') === 'true') {
+                // Creates an invisible background anchor if needed, but our scripts handle global linkage
+                console.log("Audio track verified active.");
+            }
+        });
+    </script>
+</body>
+</html>

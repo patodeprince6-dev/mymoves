@@ -1,0 +1,268 @@
+/* ==========================================================================
+   1. GLOBAL SYSTEM RESETS & PREMIUM TYPOGRAPHY
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #070506; /* Ultra-deep obsidian black */
+    color: #FFFFFF;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Base Ambient Lighting Layer */
+.ambient-glow {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60vmax;
+    height: 60vmax;
+    background: radial-gradient(circle, rgba(227, 27, 79, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Particle / Petal Canvas Setup */
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   2. SCREEN ENGINE: LOCK SCREEN FRAMEWORKS
+   ========================================================================== */
+.lock-container {
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 420px;
+    padding: 2.5rem 2rem;
+    background: rgba(20, 16, 17, 0.65);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 
+                inset 0 1px 2px rgba(255, 255, 255, 0.1);
+    text-align: center;
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+                transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Fade Out State for Cinematic Transitions */
+.lock-container.fade-out {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+    pointer-events: none;
+}
+
+.cinematic-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 0.75rem;
+    background: linear-gradient(135deg, #FFFFFF 30%, #FFB6C1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cinematic-subtitle {
+    font-size: 0.85rem;
+    color: #A09E9F;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+/* Pin Code Displays */
+.pin-display {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.pin-dot {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pin-dot.active {
+    background: #E31B4F;
+    border-color: #FF4D79;
+    box-shadow: 0 0 12px #E31B4F;
+    transform: scale(1.15);
+}
+
+.error-message {
+    font-size: 0.8rem;
+    color: #FF4D4D;
+    height: 1.2rem;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: all 0.3s ease;
+    font-weight: 400;
+}
+
+.error-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Premium Keypad Grid */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.key {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: #FFFFFF;
+    font-size: 1.4rem;
+    font-weight: 400;
+    padding: 1.2rem 0;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.key:active, .key:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: scale(0.96);
+}
+
+.clear-btn, .back-btn {
+    font-size: 0.85rem;
+    color: #A09E9F;
+    letter-spacing: 0.5px;
+}
+
+.back-btn:active, .clear-btn:active {
+    color: #FF4D79;
+}
+
+/* ==========================================================================
+   3. ANIMATIONS & ENGINE KEYFRAMES
+   ========================================================================== */
+.heart-pulse-wrapper {
+    margin-bottom: 1.25rem;
+    display: inline-block;
+}
+
+.main-heart-icon {
+    font-size: 2.2rem;
+    animation: heartBeat 1.8s infinite ease-in-out;
+    filter: drop-shadow(0 0 10px rgba(227, 27, 79, 0.6));
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    14% { transform: scale(1.12); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.12); }
+    70% { transform: scale(1); }
+}
+
+/* Dynamic Magic Element Components injected via JS */
+.magical-petal {
+    position: absolute;
+    top: -10%;
+    color: #E31B4F;
+    font-size: 1.2rem;
+    pointer-events: none;
+    opacity: 0.85;
+    animation: fallAndSway linear forwards;
+}
+
+.magical-sparkle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #FFD700;
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: 0 0 6px #FFD700;
+    animation: floatUpward linear forwards;
+}
+
+@keyframes fallAndSway {
+    0% {
+        transform: translateY(0) rotate(0deg) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(110vh) rotate(720deg) translateX(120px);
+        opacity: 0;
+    }
+}
+
+@keyframes floatUpward {
+    0% {
+        transform: translateY(110vh) scale(0.5);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Shake Animation Framework for Incorrect Pin Entry */
+@keyframes shakeScreen {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+.shake {
+    animation: shakeScreen 0.4s ease-in-out;
+}
+
+/* ==========================================================================
+   4. SYSTEM RESPONSIVENESS
+   ========================================================================== */
+@media (max-height: 700px) {
+    .lock-container {
+        padding: 1.5rem 1.5rem;
+    }
+    .cinematic-title { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .cinematic-subtitle { margin-bottom: 1.2rem; }
+    .key { padding: 0.9rem 0; font-size: 1.2rem; }
+}

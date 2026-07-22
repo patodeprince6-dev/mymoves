@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Shixxy — My Forever</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Immersive First-Touch Portal Overlay */
+        .portal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: #050304;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), pointer-events 1s;
+        }
+        
+        .portal-overlay.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .portal-core {
+            position: relative;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: rgba(227, 27, 79, 0.05);
+            border: 1px solid rgba(227, 27, 79, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            box-shadow: 0 0 30px rgba(227, 27, 79, 0.2);
+            animation: coreGlow 3s infinite ease-in-out;
+        }
+
+        .portal-text {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 2rem;
+            text-transform: uppercase;
+            animation: textPulse 2s infinite ease-in-out;
+        }
+
+        .lock-body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #050304;
+        }
+
+        .lock-container {
+            position: relative;
+            z-index: 10;
+            width: 92%;
+            max-width: 410px;
+            padding: 3rem 2.2rem;
+            background: rgba(18, 13, 15, 0.6);
+            backdrop-filter: blur(30px) saturate(140%);
+            -webkit-backdrop-filter: blur(30px) saturate(140%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 32px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
+            text-align: center;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: opacity 1s cubic-bezier(0.34, 1.56, 0.64, 1), transform 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .lock-container.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pin-display { display: flex; justify-content: center; gap: 1.5rem; margin: 2.2rem 0; }
+        .pin-dot { width: 15px; height: 15px; border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 50%; transition: all 0.2s; }
+        .pin-dot.active { background: #E31B4F; border-color: #FF4D79; box-shadow: 0 0 12px #E31B4F; transform: scale(1.25); }
+        .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
+        .key { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.04); color: #FFFFFF; font-size: 1.5rem; padding: 1.1rem 0; border-radius: 18px; cursor: pointer; transition: all 0.2s; }
+        .key:active { background: rgba(255, 255, 255, 0.1); transform: scale(0.92); }
+        .control-key { font-size: 0.85rem; color: rgba(255, 255, 255, 0.5); }
+        .error-message { font-size: 0.8rem; color: #FF4D4D; height: 1.2rem; opacity: 0; transition: all 0.3s ease; }
+        .error-message.show { opacity: 1; }
+
+        @keyframes coreGlow { 0%, 100% { box-shadow: 0 0 30px rgba(227, 27, 79, 0.2); } 50% { box-shadow: 0 0 50px rgba(227, 27, 79, 0.5); } }
+        @keyframes textPulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 0.9; } }
+    </style>
+</head>
+<body class="lock-body">
+
+    <!-- Immersive First-Touch Bypass Screen -->
+    <div class="portal-overlay" id="portal" onclick="unlockAudioPipeline()">
+        <div class="portal-core">❤️</div>
+        <div class="portal-text">Tap to Initialize</div>
+    </div>
+
+    <div class="ambient-glow"></div>
+    <div class="particles-container" id="particles"></div>
+
+    <main class="lock-container" id="lock-panel">
+        <div class="heart-pulse-wrapper"><div class="main-heart-icon">❤️</div></div>
+        <h1 class="cinematic-title" style="font-size: 1.5rem;">A Space Built Only For You</h1>
+        <p class="cinematic-subtitle">Enter our secret four-digit chapter to unlock your universe.</p>
+
+        <div class="pin-display">
+            <div class="pin-dot" id="dot-0"></div><div class="pin-dot" id="dot-1"></div><div class="pin-dot" id="dot-2"></div><div class="pin-dot" id="dot-3"></div>
+        </div>
+
+        <p class="error-message" id="error-txt">Incorrect PIN. Hint: Our special year/code.</p>
+
+        <div class="keypad">
+            <button class="key" onclick="appendPin('1')">1</button>
+            <button class="key" onclick="appendPin('2')">2</button>
+            <button class="key" onclick="appendPin('3')">3</button>
+            <button class="key" onclick="appendPin('4')">4</button>
+            <button class="key" onclick="appendPin('5')">5</button>
+            <button class="key" onclick="appendPin('6')">6</button>
+            <button class="key" onclick="appendPin('7')">7</button>
+            <button class="key" onclick="appendPin('8')">8</button>
+            <button class="key" onclick="appendPin('9')">9</button>
+            <button class="key control-key" onclick="clearPin()">Clear</button>
+            <button class="key" onclick="appendPin('0')">0</button>
+            <button class="key control-key" onclick="popPin()">⌫</button>
+        </div>
+    </main>
+
+    <audio id="bg-music" loop preload="auto">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- CRITICAL FIX: Running background particle code inline to guarantee execution -->
+    <script>
+        let pinContainer = "";
+        
+        function unlockAudioPipeline() {
+            const masterAudio = document.getElementById('bg-music');
+            if (masterAudio) {
+                masterAudio.play().then(() => {
+                    console.log("Audio pipeline initialized.");
+                }).catch(err => console.log("Audio waiting...", err));
+            }
+            document.getElementById('portal').classList.add('hide');
+            setTimeout(() => { document.getElementById('lock-panel').classList.add('reveal'); }, 400);
+        }
+
+        function appendPin(number) {
+            if (pinContainer.length >= 4) return;
+            pinContainer += number;
+            updateDotsInterface();
+            if (pinContainer.length === 4) { setTimeout(verifyPinInput, 250); }
+        }
+
+        function popPin() { if (pinContainer.length > 0) { pinContainer = pinContainer.slice(0, -1); updateDotsInterface(); } }
+        function clearPin() { pinContainer = ""; updateDotsInterface(); document.getElementById('error-txt').classList.remove('show'); }
+        
+        function updateDotsInterface() {
+            for (let i = 0; i < 4; i++) {
+                const dotElement = document.getElementById(`dot-${i}`);
+                if (dotElement) {
+                    if (i < pinContainer.length) dotElement.classList.add('active');
+                    else dotElement.classList.remove('active');
+                }
+            }
+        }
+
+        function verifyPinInput() {
+            if (pinContainer === "2094") {
+                const masterAudio = document.getElementById('bg-music');
+                if (masterAudio) {
+                    localStorage.setItem('romantic_music_timestamp', masterAudio.currentTime);
+                }
+                document.getElementById('lock-panel').style.opacity = 0;
+                setTimeout(() => { window.location.href = "menu.html"; }, 600);
+            } else {
+                const panel = document.getElementById('lock-panel');
+                panel.classList.add('shake');
+                document.getElementById('error-txt').classList.add('show');
+                setTimeout(() => panel.classList.remove('shake'), 400);
+                clearPin();
+            }
+        }
+
+        // Dedicated independent background generator loop
+        document.addEventListener("DOMContentLoaded", () => {
+            const canvas = document.getElementById('particles');
+            if (!canvas) return;
+            const assetsPool = ['🌹', '❤️', '🌸', '✨'];
+            setInterval(() => {
+                const item = document.createElement('div');
+                item.classList.add('magical-petal');
+                item.innerText = assetsPool[Math.floor(Math.random() * assetsPool.length)];
+                item.style.left = Math.random() * 100 + 'vw';
+                item.style.fontSize = (Math.random() * 0.7 + 0.8) + 'rem';
+                const dur = Math.random() * 4 + 6;
+                item.style.animationDuration = dur + 's';
+                canvas.appendChild(item);
+                setTimeout(() => item.remove(), dur * 1000);
+            }, 650);
+            
+            // Continuous storage syncing loop
+            const music = document.getElementById('bg-music');
+            if (music) {
+                setInterval(() => {
+                    if (!music.paused) localStorage.setItem('romantic_music_timestamp', music.currentTime);
+                }, 50);
+            }
+        });
+    </script>
+</body>
+</html>

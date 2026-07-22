@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Cinema & Celebration</title>
+    <!-- Premium Fonts -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .video-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 3rem 1.5rem;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Fireworks Overlay Layer */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .video-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            z-index: 10;
+        }
+
+        /* Video Showcase Framework */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            width: 100%;
+            z-index: 10;
+            margin-bottom: 4rem;
+        }
+
+        .video-card {
+            background: rgba(25, 20, 22, 0.45);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            padding: 1.25rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .video-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(227, 27, 79, 0.25);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Responsive Player Container */
+        .video-wrapper {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #000;
+            margin-bottom: 1rem;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-caption {
+            font-size: 0.9rem;
+            color: #E2E0E1;
+            font-weight: 400;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .video-footer {
+            z-index: 10;
+            margin-top: auto;
+        }
+
+        .btn-universal {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0.8rem 2rem;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-universal:hover {
+            background: rgba(227, 27, 79, 0.15);
+            border-color: #E31B4F;
+            box-shadow: 0 0 15px rgba(227, 27, 79, 0.3);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 480px) {
+            .video-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="video-body">
+
+    <!-- Grand Celebration Canvas Overlay -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Global Particle Engine Background Canvas -->
+    <div class="ambient-glow"></div>
+    <div class="particles-container" id="particles"></div>
+
+    <header class="video-header">
+        <h1 class="cinematic-title" style="font-size: 2.2rem; letter-spacing: 4px;">Our Cinema</h1>
+        <p class="cinematic-subtitle">Moments in motion that live forever rent-free in my mind.</p>
+    </header>
+
+    <!-- Interactive Video Grid Panel -->
+    <main class="video-grid">
+        <!-- 
+            INSTRUCTION: Replace video1.mp4, video2.mp4 with your actual media names.
+            You can drop in portrait or landscape videos smoothly.
+        -->
+        <div class="video-card">
+            <div class="video-wrapper">
+                <video controls preload="metadata">
+                    <source src="video1.mp4" type="video/mp4">
+                    Your browser does not support the video playback element.
+                </video>
+            </div>
+            <div class="video-caption">A simple frame of our beautiful timeline.💞💖😚</div>
+        </div>
+
+        <div class="video-card">
+            <div class="video-wrapper">
+                <video controls preload="metadata">
+                    <source src="video2.mp4" type="video/mp4">
+                    
+                </video>
+            </div>
+            <div class="video-caption">That little laugh I'll always cherish.💘🙂💋</div>
+        </div>
+    </main>
+
+    <footer class="video-footer">
+        <a href="menu.html" class="btn-universal">➔ Back to Menu Hub</a>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        /* ==========================================================================
+           CINEMATIC FIREWORKS EXPLOSION SCRIPT CONTEXT
+           ========================================================================== */
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class FireworkParticle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                // Assign a completely random angle and force vectors
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4 + 1;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.015;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 6;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.04; // Add realistic gravity pull downward
+                this.alpha -= this.decay;
+            }
+        }
+
+        function launchExplosion(x, y) {
+            // Neon pinks, deep reds, soft glowing gold hues
+            const colors = ['#FF4D79', '#E31B4F', '#FFD700', '#FF85A2', '#FFFFFF'];
+            const targetColor = colors[Math.floor(Math.random() * colors.length)];
+            const particleCount = 40;
+            
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new FireworkParticle(x, y, targetColor));
+            }
+        }
+
+        function animationLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles = particles.filter(p => p.alpha > 0);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            // Auto-trigger spontaneous small visual fireworks frames periodically
+            if (Math.random() < 0.03 && particles.length < 150) {
+                launchExplosion(
+                    Math.random() * canvas.width, 
+                    Math.random() * (canvas.height * 0.6) + (canvas.height * 0.1)
+                );
+            }
+
+            requestAnimationFrame(animationLoop);
+        }
+
+        // Initialize cinematic canvas operations
+        setTimeout(() => {
+            launchExplosion(canvas.width / 2, canvas.height * 0.4);
+            animationLoop();
+        }, 800);
+    </script>
+</body>
+</html>

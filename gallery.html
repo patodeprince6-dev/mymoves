@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captured Realities - Photo Gallery</title>
+    <!-- Premium Fonts -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .gallery-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 3rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            z-index: 10;
+        }
+
+        /* Glassmorphic Gallery Grid Wrapper */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            width: 100%;
+            z-index: 10;
+            margin-bottom: 3rem;
+        }
+
+        /* Premium Image Containers */
+        .photo-card {
+            position: relative;
+            background: rgba(25, 20, 22, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4 / 5; /* Perfect portrait framing */
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        /* Hover Overlay & Zoom Effects */
+        .photo-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(227, 27, 79, 0.3);
+            box-shadow: 0 15px 35px rgba(227, 27, 79, 0.1), 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Full Screen Glass Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5, 3, 4, 0.95);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 12px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            transform: scale(0.95);
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .lightbox.active .lightbox-content {
+            transform: scale(1);
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: #fff;
+            font-size: 2.5rem;
+            cursor: pointer;
+            font-weight: 300;
+            transition: color 0.3s ease;
+        }
+
+        .close-lightbox:hover {
+            color: #E31B4F;
+        }
+
+        /* Bottom Floating Action Bar */
+        .nav-footer {
+            z-index: 10;
+            margin-top: auto;
+        }
+
+        .back-menu-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0.8rem 2rem;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .back-menu-btn:hover {
+            background: rgba(227, 27, 79, 0.15);
+            border-color: #E31B4F;
+            box-shadow: 0 0 15px rgba(227, 27, 79, 0.3);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="gallery-body">
+
+    <!-- Ambient Animations -->
+    <div class="ambient-glow"></div>
+    <div class="particles-container" id="particles"></div>
+
+    <header class="gallery-header">
+        <h1 class="cinematic-title" style="font-size: 2.2rem; letter-spacing: 4px;">Captured Realities</h1>
+        <p class="cinematic-subtitle">Fragments of time frozen forever in light.</p>
+    </header>
+
+    <!-- Main Images Canvas -->
+    <main class="gallery-grid">
+        <!-- 
+            INSTRUCTION: Replace photo1.jpg, photo2.jpg, etc. with your actual image paths.
+            Add as many photo cards as you want!
+        -->
+        <div class="photo-card" onclick="openLightbox(this)">
+            <img src="photo1.jpg.jpeg" alt="Memory One">
+        </div>
+        <div class="photo-card" onclick="openLightbox(this)">
+            <img src="photo2.jpg.jpeg" alt="Memory Two">
+        </div>
+        <div class="photo-card" onclick="openLightbox(this)">
+            <img src="photo3.jpg.jpeg" alt="Memory Three">
+        </div>
+        <div class="photo-card" onclick="openLightbox(this)">
+            <img src="photo4.jpg.jpeg" alt="Memory Four">
+        </div>
+        <div class="photo-card" onclick="openLightbox(this)">
+            <img src="photo5.jpg.jpeg" alt="Memory Five">
+        </div>
+        <div class="photo-card" onclick="openLightbox(this)">
+            <img src="photo6.jpg.jpeg" alt="Memory Six">
+        </div>
+    </main>
+
+    <!-- Interactive Lightbox Overlay Structural Anchor -->
+    <div class="lightbox" id="lightboxOverlay" onclick="closeLightbox()">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightboxImg" src="" alt="Enlarged Memory">
+    </div>
+
+    <footer class="nav-footer">
+        <a href="menu.html" class="back-menu-btn">➔ Return to Menu</a>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const lightbox = document.getElementById('lightboxOverlay');
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        function openLightbox(element) {
+            const imgSrc = element.querySelector('img').src;
+            lightboxImg.src = imgSrc;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+        }
+    </script>
+</body>
+</html>
